@@ -1,80 +1,59 @@
-# 🧺 Lolana Laundry Hub
+# Lolana Laundry Hub
 
-<p align="center">
-  <strong>Sistema web de gestão para lavanderia</strong><br />
-  Clientes • Serviços • Pedidos • Funcionários • Banco de dados
-</p>
+Primeira versão do sistema de gestão da Lolana Lavanderia: clientes, serviços, pedidos e funcionários em um só lugar, substituindo o controle em caderno.
+
+> Este repositório é a versão inicial. O sistema evoluiu para a **[Dashboard Edition](https://github.com/fabriciocostacp-svg/sistema001lolana)**, com painel de faturamento, leitura de balança e consulta de CEP.
 
 ---
 
-## 📌 Sobre o projeto
+## Funcionalidades
 
-O **Lolana Laundry Hub** é um sistema web criado para organizar a operação de uma lavanderia em um único ambiente digital.
+- Login de funcionários com rotas protegidas
+- Cadastro de clientes
+- Cadastro de serviços e preços
+- Pedidos com acompanhamento por etapa (lavando, passando e pronto) e controle de pagamento e retirada
+- Cupom do pedido para impressão, com CPF/CNPJ mascarado
+- Aviso de pedido pronto pelo WhatsApp do cliente
+- Funcionários com permissões individuais (desconto, taxa, pagamento posterior, administrador)
+- Exportação de backup em CSV
 
-O projeto reúne cadastro de clientes, serviços, pedidos e funcionários, com autenticação, integração com banco de dados e interface responsiva.
+## Segurança
 
-Ele faz parte do meu portfólio prático de desenvolvimento de sistemas e demonstra aplicação de conceitos de **React, TypeScript, autenticação, CRUD, rotas protegidas e Supabase**.
+- Autenticação em Supabase Edge Functions, com senhas em bcrypt e limite de tentativas de login
+- CPF/CNPJ mascarado no cupom e textos sanitizados contra XSS (DOMPurify)
+- Validação de formulários com Zod
 
-## 🚀 Funcionalidades
+## Tecnologias
 
-- 🔐 Login e autenticação de usuários
-- 👥 Cadastro e gerenciamento de clientes
-- 🧼 Cadastro e gerenciamento de serviços
-- 📦 Controle de pedidos
-- 👨‍💼 Gerenciamento de funcionários
-- 💾 Backup e exportação de informações
-- 📱 Interface responsiva
-- ☁️ Integração com banco de dados
-- 🔄 Navegação entre módulos
+| Camada | Tecnologias |
+|---|---|
+| Front-end | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
+| Dados e estado | TanStack Query, Zustand, React Router |
+| Back-end | Supabase (PostgreSQL, Edge Functions em Deno) |
 
-## 🛠️ Tecnologias
+## O que mudou na versão seguinte
 
-`React` · `TypeScript` · `Vite` · `Tailwind CSS` · `shadcn/ui` · `Supabase` · `React Router` · `TanStack Query` · `Vitest` · `Git` · `GitHub`
+| | Esta versão | Dashboard Edition |
+|---|---|---|
+| Dashboard de faturamento | — | ✓ |
+| Lançamento por peso com leitura de balança | — | ✓ |
+| Consulta de CEP no cadastro | — | ✓ |
+| Etapa de secagem no acompanhamento | — | ✓ |
 
-## 🎯 Objetivo
+As duas versões ficam públicas para mostrar a evolução do projeto.
 
-O objetivo do sistema é substituir controles manuais por uma aplicação organizada e centralizada, facilitando o acompanhamento das informações da operação.
-
-## 📚 Conhecimentos aplicados
-
-- Estruturação de aplicações React
-- Componentização de interfaces
-- Rotas protegidas
-- Autenticação
-- CRUD
-- Integração com banco de dados
-- Gerenciamento de estado
-- Dados assíncronos
-- Validação de formulários
-- Organização de código em TypeScript
-- Versionamento com Git e GitHub
-
-## ▶️ Como executar localmente
+## Como rodar localmente
 
 ```bash
+git clone https://github.com/fabriciocostacp-svg/lolana-laundry-hub.git
+cd lolana-laundry-hub
 npm install
 npm run dev
 ```
 
-Para gerar a versão de produção:
+Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` no `.env` (modelo em `.env.example`).
 
-```bash
-npm run build
-```
+## Autor
 
-## 🔒 Configuração
-
-O projeto utiliza variáveis de ambiente para conexão com serviços externos. Em um ambiente de produção ou portfólio público, recomenda-se manter arquivos `.env` fora do versionamento e utilizar apenas um `.env.example` sem credenciais reais.
-
-## 👨‍💻 Desenvolvedor
-
-**Fabricio Costa Cyrillo Pereira**  
-Estudante de Análise e Desenvolvimento de Sistemas · Desenvolvedor Web Júnior
-
-- 🌐 [FL Conecta Digital](https://flconectadigital.com.br)
-- 💼 [LinkedIn](https://www.linkedin.com/in/fabricio-costa-b71b293a9)
-- 🐙 [GitHub](https://github.com/fabriciocostacp-svg)
-
----
-
-> Projeto em evolução contínua, desenvolvido para estudo e aplicação prática de desenvolvimento de sistemas web modernos.
+**Fabricio Costa** — desenvolvedor web, [FL Conecta Digital](https://flconectadigital.com.br)
+[LinkedIn](https://www.linkedin.com/in/fabricio-costa-b71b293a9) · [GitHub](https://github.com/fabriciocostacp-svg)
