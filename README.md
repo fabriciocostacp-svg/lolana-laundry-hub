@@ -4,6 +4,9 @@ Primeira versão do sistema de gestão da Lolana Lavanderia: clientes, serviços
 
 > Este repositório é a versão inicial. O sistema evoluiu para a **[Dashboard Edition](https://github.com/fabriciocostacp-svg/sistema001lolana)**, com painel de faturamento, leitura de balança e consulta de CEP.
 
+
+> **Sobre a demo online:** o banco de dados está no plano gratuito do Supabase, que pausa o projeto quando ele fica alguns dias sem uso. Se o login mostrar erro de conexão, a demo está pausada. Para ver o sistema funcionando, [fale comigo pelo LinkedIn](https://www.linkedin.com/in/fabricio-costa-b71b293a9).
+
 ---
 
 ## Funcionalidades
